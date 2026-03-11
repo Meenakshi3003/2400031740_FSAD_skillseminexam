@@ -1,0 +1,145 @@
+package com.klef.fsad.exam.model;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import java.util.Date;
+
+@Entity
+@Table(name="transport")
+public class Transport
+{
+    @Id
+    private int transportId;   // Manual ID (not auto generated)
+
+    private String name;
+    private Date date;
+    private String status;
+    private String type;
+    private String location;
+
+    public Transport() {}
+
+    public int getTransportId() {
+        return transportId;
+    }
+
+    public void setTransportId(int transportId) {
+        this.transportId = transportId;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public Date getDate() {
+        return date;
+    }
+
+    public void setDate(Date date) {
+        this.date = date;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+}
+package com.klef.fsad.exam.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import com.klef.fsad.exam.model.Transport;
+
+public interface TransportRepository extends JpaRepository<Transport, Integer>
+{
+
+}
+package com.klef.fsad.exam.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import com.klef.fsad.exam.model.Transport;
+import com.klef.fsad.exam.repository.TransportRepository;
+
+@Service
+public class TransportService
+{
+    @Autowired
+    private TransportRepository transportRepository;
+
+    public String addTransport(Transport transport)
+    {
+        transportRepository.save(transport);
+        return "Transport Added Successfully";
+    }
+
+    public String deleteTransport(int id)
+    {
+        transportRepository.deleteById(id);
+        return "Transport Deleted Successfully";
+    }
+}
+package com.klef.fsad.exam.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import com.klef.fsad.exam.model.Transport;
+import com.klef.fsad.exam.service.TransportService;
+
+@RestController
+@RequestMapping("/transport")
+public class TransportController
+{
+    @Autowired
+    private TransportService transportService;
+
+    // POST request
+    @PostMapping("/add")
+    public String addTransport(@RequestBody Transport transport)
+    {
+        return transportService.addTransport(transport);
+    }
+
+    // DELETE request
+    @DeleteMapping("/delete/{id}")
+    public String deleteTransport(@PathVariable int id)
+    {
+        return transportService.deleteTransport(id);
+    }
+}
+package com.klef.fsad.exam;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class FsadexamApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(FsadexamApplication.class, args);
+    }
+}
